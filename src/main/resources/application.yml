@@ -1,0 +1,70 @@
+spring:
+  application:
+    name: inventory-management
+
+  # Database Configuration
+  datasource:
+    url: jdbc:sqlite:./inventory.db
+    driver-class-name: org.sqlite.JDBC
+    username:
+    password:
+
+  # JPA Configuration
+  jpa:
+    database-platform: org.hibernate.community.dialect.SQLiteDialect
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: true
+        jdbc:
+          time_zone: UTC
+
+  # Jackson Configuration
+  jackson:
+    default-property-inclusion: NON_NULL
+    serialization:
+      INDENT_OUTPUT: true
+
+# Server Configuration
+server:
+  port: 8080
+  servlet:
+    context-path: /
+
+# Logging Configuration
+logging:
+  level:
+    com.inventory: INFO
+    org.springframework.web: DEBUG
+    org.hibernate.SQL: DEBUG
+    org.hibernate.type.descriptor.sql.BasicBinder: TRACE
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} - %msg%n"
+    file: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
+
+# Custom Application Properties
+app:
+  simulator:
+    enabled: true
+    interval: 5000  # milliseconds
+    stores:
+      - name: "Store Alpha"
+        operation-preference: "IN"
+        weight: 0.7
+      - name: "Store Beta"
+        operation-preference: "OUT"
+        weight: 0.6
+      - name: "Store Gamma"
+        operation-preference: "MIXED"
+        weight: 0.5
+
+  inventory:
+    initial-stock: 10
+    max-stock: 100
+    min-stock: 0
+
+  events:
+    queue-size: 1000
+    process-interval: 2000
